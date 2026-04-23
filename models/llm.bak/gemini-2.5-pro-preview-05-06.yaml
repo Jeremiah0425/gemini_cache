@@ -1,0 +1,97 @@
+model: gemini-2.5-pro-preview-05-06
+label:
+  en_US: Gemini 2.5 Pro Preview 05-06
+model_type: llm
+features:
+  - tool-call
+  - multi-tool-call
+  - agent-thought
+  - vision
+  - stream-tool-call
+  - document
+  - video
+  - audio
+model_properties:
+  mode: chat
+  context_size: 1048576
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+    default: 1
+    min: 0
+    max: 2
+  - name: top_p
+    use_template: top_p
+  - name: max_output_tokens
+    use_template: max_tokens
+    default: 65536
+    min: 1
+    max: 65536
+  - name: include_thoughts
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Include Thoughts
+      zh_Hans: 返回思考过程
+    help:
+      en_US: Indicates whether to include thoughts in the response. If true, thoughts are returned only if the model supports thought and thoughts are available.
+      zh_Hans: 是否返回思考过程。若为 true 则只有模型支持思考且启动思考模式时才返回思考过程。
+  - name: thinking_budget
+    type: int
+    required: false
+    default: 8192
+    min: 128
+    max: 32768
+    label:
+      en_US: Thinking Budget
+      zh_Hans: 思考预算
+    help:
+      en_US: Indicates the thinking budget in tokens. This value is valid only when thinking mode is enabled. The default values and allowed ranges are model dependent. If the thinking budget is not set, the default is to enable dynamic budget reasoning.
+      zh_Hans: 大模型的思考预算。仅在思考模式启动时该值有效。默认值和允许范围取决于模型。若未设置思考预算，则默认开启动态预算推理。
+  - name: grounding
+    type: boolean
+    required: true
+    default: false
+    label:
+      en_US: Grounding
+      zh_Hans: 事实核查
+      ja_JP: 事実チェック
+    help:
+      en_US: Grounding with Google Search
+      zh_Hans: Google 事实核查
+      ja_JP: Google 検索に基づいた応答をします。
+  - name: json_schema
+    use_template: json_schema
+  - name: enable_explicit_cache
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable explicit cache
+      zh_Hans: 启用显式缓存
+      ja_JP: 明示的キャッシュを有効化
+    help:
+      en_US: "Cache the system prompt and uploaded files so repeated token costs are reduced. Requires at least 2,048 cacheable tokens. Falls back to normal generation if the cache cannot be created."
+      zh_Hans: "缓存系统提示词和上传文件，减少重复 token 开销。可缓存内容至少需要 2048 tokens，无法创建缓存时自动降级为普通生成。"
+      ja_JP: "システムプロンプトとアップロードファイルをキャッシュして繰り返しトークンコストを削減します。キャッシュ対象は最低 2048 トークン必要です。"
+  - name: cache_ttl
+    type: int
+    required: false
+    default: 3600
+    min: 300
+    max: 86400
+    label:
+      en_US: Cache TTL (seconds)
+      zh_Hans: 缓存有效期（秒）
+      ja_JP: キャッシュ有効期限（秒）
+    help:
+      en_US: "How long the context cache is kept alive (300–86400 s). Default: 3600 s (1 hour)."
+      zh_Hans: "缓存保留时长（300–86400 秒），默认 3600 秒（1 小时）。"
+      ja_JP: "コンテキストキャッシュの保持時間（300～86400秒）。デフォルト: 3600秒。"
+pricing:
+  input: '1.25'
+  output: '10.00'
+  unit: '0.000001'
+  currency: USD
+deprecated: true

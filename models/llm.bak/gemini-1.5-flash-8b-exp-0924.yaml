@@ -1,0 +1,68 @@
+model: gemini-1.5-flash-8b-exp-0924
+label:
+  en_US: Gemini 1.5 Flash 8B 0924
+model_type: llm
+features:
+  - agent-thought
+  - vision
+  - tool-call
+  - stream-tool-call
+  - document
+  - video
+  - audio
+model_properties:
+  mode: chat
+  context_size: 1048576
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+  - name: top_p
+    use_template: top_p
+  - name: top_k
+    label:
+      zh_Hans: 取样数量
+      en_US: Top k
+    type: int
+    help:
+      zh_Hans: 仅从每个后续标记的前 K 个选项中采样。
+      en_US: Only sample from the top K options for each subsequent token.
+    required: false
+  - name: max_output_tokens
+    use_template: max_tokens
+    default: 8192
+    min: 1
+    max: 8192
+  - name: json_schema
+    use_template: json_schema
+  - name: enable_explicit_cache
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Enable explicit cache
+      zh_Hans: 启用显式缓存
+      ja_JP: 明示的キャッシュを有効化
+    help:
+      en_US: "Cache the system prompt and uploaded files so repeated token costs are reduced. Requires at least 2,048 cacheable tokens. Falls back to normal generation if the cache cannot be created."
+      zh_Hans: "缓存系统提示词和上传文件，减少重复 token 开销。可缓存内容至少需要 2048 tokens，无法创建缓存时自动降级为普通生成。"
+      ja_JP: "システムプロンプトとアップロードファイルをキャッシュして繰り返しトークンコストを削減します。キャッシュ対象は最低 2048 トークン必要です。"
+  - name: cache_ttl
+    type: int
+    required: false
+    default: 3600
+    min: 300
+    max: 86400
+    label:
+      en_US: Cache TTL (seconds)
+      zh_Hans: 缓存有效期（秒）
+      ja_JP: キャッシュ有効期限（秒）
+    help:
+      en_US: "How long the context cache is kept alive (300–86400 s). Default: 3600 s (1 hour)."
+      zh_Hans: "缓存保留时长（300–86400 秒），默认 3600 秒（1 小时）。"
+      ja_JP: "コンテキストキャッシュの保持時間（300～86400秒）。デフォルト: 3600秒。"
+pricing:
+  input: '0.00'
+  output: '0.00'
+  unit: '0.000001'
+  currency: USD
+deprecated: true
